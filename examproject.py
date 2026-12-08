@@ -1,25 +1,33 @@
-secret = 23
+secret = 27
 attempt_lives = 5
-playerwins = 23
+
 while attempt_lives > 0:
-    playerguess = int(input("Pick a secret number between 1 and 50, you have 5 attempts"))
+    playerguess = int(input("Pick a secret number between 1 and 50: "))
     attempt_lives = attempt_lives - 1
-    if playerguess > 23:
-        print("🥶")
-    elif playerguess < 23:
-        print("🧊")
-    elif playerguess <= 22:
-        print("🔥")
-    elif playerguess == 20:
-        print("🌡️")
-    elif playerguess == 23:
+
+    if playerguess == secret:
         print("You got the right answer!")
         break
     else:
-        continue
-    if attempt_lives == 0:
-        print("out of lives, the answer was", secret)
-        break
-    
+        if playerguess > secret:
+            diff = playerguess - secret
+        else:
+            diff = secret - playerguess
 
+        if diff >= 20:
+            print("🧊 Ice cold!")
+        elif diff >= 10:
+            print("🥶 Cold.")
+        elif diff >= 5:
+            print("🌡️ Warm!")
+        else:
+            print("🔥 Hot!")
+        if attempt_lives > 0:
+            print("Lives left: ", end="")
+            for i in range(attempt_lives):
+                print("❤️ ", end="")
+            print()
+
+if playerguess != secret:
+    print("Out of lives, the answer was", secret)
 
